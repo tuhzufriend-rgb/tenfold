@@ -5,9 +5,18 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: ipad
+  cancel-in-progress: true
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the app's code
+        run: node --check app/app.js && node --check app/skills.js && python3 -c "import plistlib;plistlib.load(open('ios/Info.plist','rb'))"
   build:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4

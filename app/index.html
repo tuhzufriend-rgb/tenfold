@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tenfold math practice</title>
+<meta name="claude:search" content="A math practice app with endless generated problems in 41 skills, from addition to integrals, probability, binary and loop counting. Each skill has ten levels shown as colored counting rods, with hints, worked steps, a scratch pad, a daily set, sprint, survival, race, target number and mental chain games, times tables, mistake review, progress and badges. Calm green ledger-paper look with a sidebar, plus white, night and dusk themes. Similar to a math trainer or drill app.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<script>try{const o=(window.appBoot||JSON.parse(localStorage.getItem('tenfold.v1'))||{}).o||{},r=document.documentElement,d=r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');r.dataset.look=o.look&&o.look!=='auto'?o.look:d==='dark'?'night':'paper';if(o.zoom)r.style.setProperty('--z',o.zoom)}catch{}</script>
+</head>
+<body>
+<div id="app">
+<div id="side">
+  <h1><svg viewBox="0 0 30 26" aria-hidden="true"><rect width="12" height="7" rx="2" fill="#86b94e"/><rect y="9.5" width="20" height="7" rx="2" fill="#e9bd3a"/><rect y="19" width="30" height="7" rx="2" fill="#e8893a"/></svg>Tenfold</h1>
+  <nav aria-label="Sections">
+    <a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+    <a href="#practice"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg>Practice</a>
+    <a href="#games"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 9h.01M9 15h.01M15 15h.01M12 12h.01" stroke-width="3"/></svg>Games</a>
+    <a href="#progress"><svg viewBox="0 0 24 24"><path d="M5 20v-6M12 20V9M19 20V4"/></svg>Progress</a>
+    <a href="#learn"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/></svg>Learn</a>
+    <a href="#options"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h2M12 17h8"/><circle cx="16" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></svg>Options</a>
+  </nav>
+  <div id="goal" class="cnt"></div>
+</div>
+<main>
+<div id="v-home" class="view">
+  <section class="hero"><div><div id="hi"></div><div class="stair" id="stair"></div></div></section>
+  <div class="quick" id="quick"></div>
+  <div class="head"><h2>All skills</h2><label class="vh" for="filter">Filter skills</label><input type="search" id="filter" placeholder="Find a skill"></div>
+  <div id="board"></div>
+</div>
+
+<div id="v-practice" class="view" hidden>
+  <div id="bar"></div>
+  <div id="play"><section id="card" class="panel sheet" aria-label="Problem"></section>
+  <aside id="pad" class="panel" hidden><div><b>Scratch pad</b><button class="txt" id="rub" aria-pressed="false">Eraser</button><button class="txt" id="undo">Undo</button><button class="txt" id="wipe">Clear</button></div><div class="c"><canvas id="cv" aria-label="Scratch pad for working out"></canvas></div></aside></div>
+</div>
+
+<div id="v-games" class="view" hidden>
+  <h2>Games</h2><div class="games" id="games"></div>
+  <div class="split">
+    <section class="panel"><h3>Times tables</h3><p class="soft">Pick a number down the side to drill that table, or let the app choose the facts you're slow on.</p><div id="facts"></div><div class="key"><span><i class="f0"></i>Not tried</span><span><i class="f1"></i>Shaky</span><span><i class="f2"></i>Slow</span><span><i class="f3"></i>Quick</span></div><button class="go" id="drill">Drill my weak facts</button></section>
+    <section class="panel"><h3>Build your own set</h3><p class="soft">Good before a test: switch on the skills it covers.</p><div class="pickers" id="picks" tabindex="0" role="group" aria-label="Skills to include"></div><div class="row"><label for="c-n">Questions<input type="number" id="c-n" min="3" max="50" value="12" style="width:6rem"></label><label for="c-l">Level<select id="c-l"></select></label><label for="c-t">Time limit<select id="c-t"><option value="0">None</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="20">20 minutes</option></select></label></div><p id="c-msg" role="status" style="min-height:1.6em"></p><button class="go" id="c-go">Start set</button></section>
+  </div>
+</div>
+
+<div id="v-progress" class="view" hidden>
+  <h2>Progress</h2><div class="nums" id="nums"></div>
+  <div class="split">
+    <section class="panel"><h3>Last 18 weeks</h3><div id="cal"></div><p class="soft" id="calt" style="margin-top:.7rem;font-size:.93rem"></p></section>
+    <section class="panel"><h3>First tries right, by topic</h3><div class="bars" id="acc"></div></section>
+    <section class="panel"><h3>Work on these next</h3><div class="list" id="weak"></div></section>
+    <section class="panel"><h3>Mistakes to come back to</h3><div class="list" id="miss"></div></section>
+  </div>
+  <section class="panel" style="margin-top:14px"><h3>Best scores</h3><div class="list" id="bests"></div></section>
+  <section class="panel" style="margin-top:14px"><h3>Badges</h3><div class="badges" id="badges"></div></section>
+</div>
+
+<div id="v-learn" class="view" hidden>
+  <h2>Learn</h2>
+  <div id="learn"><section class="panel" id="toc"><label class="vh" for="find">Search the methods</label><input type="search" id="find" placeholder="Search, like slope or log"><div id="tocl"></div></section><section class="panel" id="art"></section></div>
+</div>
+
+<div id="v-options" class="view" hidden>
+  <h2>Options</h2><div class="opts">
+  <section class="panel"><h3>Look</h3><div class="looks" id="looks"></div>
+    <div><label for="o-zoom">Text size</label><select id="o-zoom"><option value="0.9">Small</option><option value="1">Normal</option><option value="1.15">Large</option><option value="1.3">Extra large</option></select></div>
+    <div><label for="o-quiet">Quiet mode<br><span class="soft">Hides streaks, goals and counters while you work.</span></label><input type="checkbox" id="o-quiet"></div></section>
+  <section class="panel"><h3>Practice</h3>
+    <div><label for="o-goal">Daily goal<br><span class="soft">Questions a day.</span></label><input type="number" id="o-goal" min="5" max="300" step="5" style="width:7rem"></div>
+    <div><label for="o-auto">Move on by itself after a right answer</label><input type="checkbox" id="o-auto"></div>
+    <div><label for="o-snd">Sounds</label><input type="checkbox" id="o-snd"></div>
+    <div><label for="o-key">Number pad on screen</label><select id="o-key"><option value="auto">On touch screens</option><option value="on">Always</option><option value="off">Never</option></select></div>
+    <fieldset><legend style="font-weight:400">Topics in Smart mix<br><span class="soft">Smart mix leans toward the skills you miss most.</span></legend><div class="cks" id="o-groups" style="margin-top:.4rem"></div></fieldset></section>
+  <section class="panel"><h3>Keyboard</h3><div class="list"><div><span>Check, then next question</span><b>Enter</b></div><div><span>Hint</span><b>H</b></div><div><span>Skip</span><b>S</b></div><div><span>Pick a choice</span><b>1 to 4</b></div><div><span>Scratch pad</span><b>P</b></div><div><span>Change skill</span><b>Ctrl K</b></div><div id="f11" hidden><span>Full screen</span><b>F11</b></div></div></section>
+  <section class="panel"><h3>Your progress</h3><div><span class="soft" id="where"></span></div>
+    <div><span>Move it to another copy of Tenfold<br><span class="soft">Copy your progress code here, then paste it into the other one.</span></span><span class="row"><button id="x-copy">Copy code</button><button id="x-open">Paste code</button></span></div>
+    <div id="x-box" hidden><label class="vh" for="x-in">Progress code</label><textarea id="x-in" placeholder="Paste a progress code here"></textarea><button class="go" id="x-go">Load it and replace my progress</button></div>
+    <div><span>Start over</span><span id="reset"></span></div></section>
+  </div>
+</div>
+</main>
+</div>
+<dialog id="dlg" aria-label="Choose a skill"><div class="top"><label class="vh" for="dq">Find a skill</label><input type="search" id="dq" placeholder="Find a skill, then press Enter" autocomplete="off"><button id="dx">Close</button></div><div class="in" id="dl"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="skills.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
